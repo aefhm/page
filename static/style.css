@@ -440,7 +440,7 @@ p:has(+ .social-media) {
     width: auto;
     border-top: var(--size-border-thin) solid rgb(var(--tree-ink-rgb) / var(--alpha-rule-line));
     border-bottom: var(--size-border-thin) solid rgb(var(--tree-ink-rgb) / var(--alpha-rule-line));
-    margin-bottom: var(--space-nav-margin-mobile);
+    margin-bottom: var(--space-0);
     padding: var(--space-nav-mobile-y) var(--space-0) var(--space-nav-mobile-bottom);
   }
 
