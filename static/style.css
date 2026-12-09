@@ -48,14 +48,11 @@
   --font-size-nav-mobile: 0.78rem;
   --font-size-caption: 0.8em;
   --font-size-cite: 0.85em;
-  --font-size-dropcap: 3.8em;
-  --font-size-dropcap-mobile: 1em;
   --font-size-tooltip: 14px;
 
   --line-height-body: 1.6;
   --line-height-heading: 1.2;
   --line-height-h1: 1.05;
-  --line-height-dropcap: 0.78;
   --line-height-nav: 1.2;
   --line-height-blockquote: 1.6;
 
@@ -79,8 +76,6 @@
   --space-cite-top: 0.5rem;
   --space-tooltip-pad-y: 4px;
   --space-tooltip-pad-x: 8px;
-  --space-dropcap-top: 0.05em;
-  --space-dropcap-right: 0.12em;
 
   --size-icon: 20px;
   --size-icon-padding: 5px;
@@ -307,7 +302,7 @@ article section > p:first-of-type {
   padding-left: 1.25rem;
 }
 
-.writings ul {
+.writings .writing-list {
   list-style: none;
   padding-left: var(--space-0);
   margin: var(--space-0);
@@ -461,13 +456,6 @@ p:has(+ .social-media) {
     padding: var(--space-nav-link-x) var(--space-0);
     font-size: var(--font-size-nav-mobile);
   }
-
-  .writings section > p:first-of-type::first-letter {
-    font-size: var(--font-size-dropcap-mobile);
-    float: none;
-    padding: var(--space-0);
-    font-weight: inherit;
-  }
 }
 
 @media screen and (min-width: 32rem) {
@@ -568,11 +556,24 @@ blockquote cite {
 .writings section > p:first-of-type::first-letter {
   font-family: var(--font-display);
   font-weight: var(--font-weight-regular);
-  font-size: var(--font-size-dropcap);
   float: left;
-  line-height: var(--line-height-dropcap);
-  padding: var(--space-dropcap-top) var(--space-dropcap-right) var(--space-0) var(--space-0);
+  -webkit-initial-letter: 1.6 1;
+  initial-letter: 1.6 1;
+  font-size: 2.7em;
+  line-height: 1;
+  margin: 0 0.04em 0 0;
+  vertical-align: baseline;
+  padding: 0;
+  margin: 0 0.04em 0 0;
   color: var(--dry-grass);
+}
+
+.writings section > h1 {
+  margin-bottom: 1.25rem;
+}
+
+.writings section > p {
+  margin-block: 1em;
 }
 
 section + section {
