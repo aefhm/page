@@ -107,8 +107,7 @@
   --tree-ink: #123445;
   --tree-ink-rgb: 18 52 69;
   --link-green: #2f6168;
-  --dry-grass: #b05c3a;
-  --dry-grass-rgb: 176 92 58;
+  --madder: #b05c3a;
   --visited-green: #485a31;
   --ground-white: #f2f5ef;
   --alpha-rule-line: 0.16;
@@ -144,7 +143,7 @@ header {
 }
 
 .site-title .field { color: inherit; }
-.site-title .accent { color: var(--dry-grass); }
+.site-title .accent { color: var(--madder); }
 
 .site-title,
 .site-title:hover,
@@ -206,13 +205,13 @@ a:visited {
 
 a:hover {
   color: var(--tree-ink);
-  text-decoration-color: var(--dry-grass);
+  text-decoration-color: var(--madder);
 }
 
 a:focus-visible {
   outline: none;
   border-radius: 3px;
-  box-shadow: 0 0 0 2px var(--dry-grass);
+  box-shadow: 0 0 0 2px var(--madder);
 }
 
 img {
@@ -398,12 +397,12 @@ p:has(+ .social-media) {
 }
 
 .social-media a:hover {
-  color: var(--dry-grass);
+  color: var(--madder);
 }
 
 .social-media a:hover svg {
-  fill: var(--dry-grass);
-  stroke: var(--dry-grass);
+  fill: var(--madder);
+  stroke: var(--madder);
 }
 
 @media screen and (max-width: 32rem) {
@@ -536,8 +535,8 @@ figcaption {
 }
 
 blockquote {
-  border-left: var(--size-border-accent) solid var(--dry-grass);
-  background: rgb(var(--dry-grass-rgb) / 0.06);
+  border-left: var(--size-border-accent) solid var(--madder);
+  background: color-mix(in srgb, var(--dry-grass) 6%, transparent);
   padding: var(--space-blockquote-pad-y) var(--space-blockquote-pad-x);
   margin: var(--space-blockquote-y) var(--space-0);
   font-style: italic;
@@ -565,7 +564,7 @@ blockquote cite {
   vertical-align: baseline;
   padding: 0;
   margin: 0 0.04em 0 0;
-  color: var(--dry-grass);
+  color: var(--madder);
 }
 
 .writings section > h1 {
