@@ -39,7 +39,7 @@
   --font-weight-semibold: 600;
   --font-weight-nav: 500;
 
-  --font-size-body: 19px;
+  --font-size-body: 1.1875rem;
   --font-size-title: clamp(2.2rem, 5.5vw, 3.1rem);
   --font-size-h2: 1.25rem;
   --font-size-h3: 1.15rem;
@@ -125,7 +125,7 @@ html {
   font-family: inherit;
 }
 
-header {
+body > header {
   font-size: var(--header-size);
   text-align: center;
   color: var(--tree-ink);
@@ -413,21 +413,14 @@ p:has(+ .social-media) {
 
 @media screen and (max-width: 32rem) {
   :root {
-    --font-size-body: 18px;
+    --font-size-body: 1.125rem;
   }
 
   article {
-    display: flex;
-    flex-direction: column-reverse;
     text-align: left;
   }
 
-  article.recipes,
-  article.about-layout {
-    display: block;
-  }
-
-  header {
+  body > header {
     text-align: center;
   }
 
@@ -574,6 +567,10 @@ blockquote p {
   margin-block: 0.5rem;
 }
 
+.writings section > p:first-of-type {
+  display: flow-root;
+}
+
 .writings section > p:first-of-type::first-letter {
   font-family: var(--font-display);
   font-weight: var(--font-weight-regular);
@@ -581,6 +578,29 @@ blockquote p {
   initial-letter: 2;
   margin-right: 0.18em;
   color: var(--accent);
+}
+
+article.writings > header {
+  margin-bottom: 1.75rem;
+}
+
+article.writings > header h1 {
+  margin-bottom: 0.35rem;
+}
+
+article.writings > header p {
+  margin: 0;
+}
+
+.post-subtitle {
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.post-date {
+  margin-top: 0.15rem;
+  font-size: var(--font-size-cite);
+  color: rgb(var(--tree-ink-rgb) / var(--alpha-muted));
 }
 
 .writings section > p {

@@ -46,7 +46,13 @@ fn main() -> Result<()> {
 
     let index_body = render_recipes_index(&recipes);
     let index_jsonld = render_recipes_index_jsonld(&recipes)?;
-    let index_html = render_layout("Recipes", &index_body, Some(&index_jsonld), "recipes");
+    let index_html = render_layout(
+        "Recipes",
+        &index_body,
+        SITE_DESCRIPTION,
+        Some(&index_jsonld),
+        "recipes",
+    );
 
     std::fs::write("public/recipes/index.html", index_html)?;
 
@@ -66,7 +72,13 @@ fn main() -> Result<()> {
     sort_posts_chronologically(&mut posts);
 
     let writings_body = render_writings_index(&posts);
-    let writings_html = render_layout("Writings", &writings_body, None, "writings");
+    let writings_html = render_layout(
+        "Writings",
+        &writings_body,
+        SITE_DESCRIPTION,
+        None,
+        "writings",
+    );
 
     std::fs::write("public/writings/index.html", writings_html)?;
 
@@ -112,7 +124,7 @@ fn rebuild_public_dir() -> Result<()> {
 
 fn build_page(source: &str, output: &str, title: &str, current_section: &str) -> Result<()> {
     let body = std::fs::read_to_string(source)?;
-    let html = render_layout(title, &body, None, current_section);
+    let html = render_layout(title, &body, SITE_DESCRIPTION, None, current_section);
 
     if let Some(parent) = std::path::Path::new(output).parent() {
         std::fs::create_dir_all(parent)?;
@@ -187,6 +199,12 @@ fn build_recipe(path: &std::path::Path) -> Result<RecipeSummary> {
         .get("name")
         .and_then(|value| value.as_str())
         .context("recipe missing string field: name")?
+        .to_string();
+
+    let description = recipe
+        .get("description")
+        .and_then(|value| value.as_str())
+        .context("recipe missing string field: description")?
         .to_string();
 
     recipe
@@ -330,7 +348,7 @@ fn build_recipe(path: &std::path::Path) -> Result<RecipeSummary> {
     {notes_section} </article>"#
     );
 
-    let html = render_layout(&name, &body, Some(&public_jsonld), "recipes");
+    let html = render_layout(&name, &body, &description, Some(&public_jsonld), "recipes");
 
     let html_output_path = format!("public/recipes/{slug}.html");
 
@@ -378,6 +396,10 @@ fn build_writing(path: &std::path::Path) -> Result<PostSummary> {
         .context("writing missing slug identifier")?
         .to_string();
 
+    let title = writing_meta_value(meta_line, "title")
+        .context("writing missing title")?
+        .to_string();
+
     let summary = writing_meta_value(meta_line, "summary")
         .context("writing missing summary")?
         .to_string();
@@ -390,22 +412,25 @@ fn build_writing(path: &std::path::Path) -> Result<PostSummary> {
         anyhow::bail!("writing datePublished must be a valid YYYY-MM-DD date");
     }
 
-    let title = body_src
-        .lines()
-        .find_map(|line| line.strip_prefix("# "))
-        .context("writing missing title heading")?
-        .to_string();
+    let full_date = full_writing_date(&date_published);
 
     let body_html = render_djot(&body_src)?;
 
     let post_body = format!(
         r#"<article class="writings">
+        <header>
+            <h1>{title}</h1>
+            <p class="post-subtitle">{summary}</p>
+            <p class="post-date"><time datetime="{date_published}">{full_date}</time></p>
+        </header>
+        <section>
         {body_html}
+        </section>
         </article>
        "#
     );
 
-    let html = render_layout(&title, &post_body, None, "writings");
+    let html = render_layout(&title, &post_body, &summary, None, "writings");
 
     std::fs::write(format!("public/writings/{slug}.html"), html)?;
 
@@ -533,7 +558,13 @@ fn sort_posts_chronologically(posts: &mut [PostSummary]) {
     });
 }
 
-fn render_layout(title: &str, body: &str, jsonld: Option<&str>, current_section: &str) -> String {
+fn render_layout(
+    title: &str,
+    body: &str,
+    description: &str,
+    jsonld: Option<&str>,
+    current_section: &str,
+) -> String {
     let current_attribute = |section: &str| {
         if section == current_section {
             r#" aria-current="page""#
@@ -559,6 +590,9 @@ fn render_layout(title: &str, body: &str, jsonld: Option<&str>, current_section:
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{description}">
+    <meta property="og:title" content="{title}">
+    <meta property="og:description" content="{description}">
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A6%AC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" type="text/css" href="/style.css">
