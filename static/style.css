@@ -41,7 +41,6 @@
 
   --font-size-body: 19px;
   --font-size-title: clamp(2.2rem, 5.5vw, 3.1rem);
-  --font-size-h1: clamp(1.5rem, 1rem + 2vw, 2rem);
   --font-size-h2: 1.25rem;
   --font-size-h3: 1.15rem;
   --font-size-nav: 0.9rem;
@@ -108,7 +107,7 @@
   --tree-ink-rgb: 18 52 69;
   --link-green: #2f6168;
   --accent: #4b4aa8;
-  --visited-green: #485a31;
+  --visited-link: #7a6a2e;
   --ground-white: #f2f5ef;
   --alpha-rule-line: 0.16;
   --alpha-nav-hover: 0.1;
@@ -201,8 +200,8 @@ a {
 }
 
 a:visited {
-  color: var(--visited-green);
-  text-decoration-color: var(--visited-green);
+  color: var(--visited-link);
+  text-decoration-color: var(--visited-link);
 }
 
 a:hover {
@@ -278,8 +277,7 @@ nav ul a:visited {
   color: var(--tree-ink);
 }
 
-nav ul a:hover,
-nav ul a:visited:hover {
+nav ul a:hover {
   background: rgb(var(--tree-ink-rgb) / var(--alpha-nav-hover));
   color: var(--tree-ink);
 }
