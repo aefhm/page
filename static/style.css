@@ -39,7 +39,7 @@
   --font-weight-semibold: 600;
   --font-weight-nav: 500;
 
-  --font-size-body: 20px;
+  --font-size-body: 19px;
   --font-size-title: clamp(2.2rem, 5.5vw, 3.1rem);
   --font-size-h1: clamp(1.5rem, 1rem + 2vw, 2rem);
   --font-size-h2: 1.25rem;
@@ -71,7 +71,7 @@
   --space-section-gap: 1rem;
   --space-figure-caption-top: 0.5rem;
   --space-blockquote-y: 1.5rem;
-  --space-blockquote-pad-y: 0.75rem;
+  --space-blockquote-pad-y: 0.4rem;
   --space-blockquote-pad-x: 1.25rem;
   --space-cite-top: 0.5rem;
   --space-tooltip-pad-y: 4px;
@@ -107,12 +107,12 @@
   --tree-ink: #123445;
   --tree-ink-rgb: 18 52 69;
   --link-green: #2f6168;
-  --madder: #b05c3a;
+  --accent: #4b4aa8;
   --visited-green: #485a31;
   --ground-white: #f2f5ef;
   --alpha-rule-line: 0.16;
   --alpha-nav-hover: 0.1;
-  --alpha-muted: 0.6;
+  --alpha-muted: 0.75;
   --alpha-cite: 0.72;
   --tooltip-bg: var(--tree-ink);
   --tooltip-fg: var(--ground-white);
@@ -143,7 +143,7 @@ header {
 }
 
 .site-title .field { color: inherit; }
-.site-title .accent { color: var(--madder); }
+.site-title .accent { color: var(--accent); }
 
 .site-title,
 .site-title:hover,
@@ -152,17 +152,19 @@ header {
   text-decoration: none;
 }
 
-h1, h2, h3 {
+h2, h3 {
   font-family: var(--font-display);
   line-height: var(--line-height-heading);
 }
 
 h1 {
   font-weight: var(--font-weight-regular);
-  font-size: var(--font-size-h1);
   margin: var(--space-h1-top) var(--space-0) var(--space-h1-bottom);
   letter-spacing: var(--tracking-heading);
   color: var(--tree-ink);
+  font-family: var(--font-title);
+  font-size: 2.3rem;
+  line-height: 1.05;
 }
 
 h2 {
@@ -205,13 +207,13 @@ a:visited {
 
 a:hover {
   color: var(--tree-ink);
-  text-decoration-color: var(--madder);
+  text-decoration-color: var(--accent);
 }
 
 a:focus-visible {
   outline: none;
   border-radius: 3px;
-  box-shadow: 0 0 0 2px var(--madder);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 img {
@@ -282,8 +284,14 @@ nav ul a:visited:hover {
   color: var(--tree-ink);
 }
 
+nav ul a[aria-current="page"] {
+  text-decoration: underline 3px var(--accent);
+  text-underline-offset: 8px;
+}
+
 article p {
   margin-block: 1.15em;
+  text-wrap: pretty;
 }
 
 article section > p:first-of-type {
@@ -397,15 +405,19 @@ p:has(+ .social-media) {
 }
 
 .social-media a:hover {
-  color: var(--madder);
+  color: var(--accent);
 }
 
 .social-media a:hover svg {
-  fill: var(--madder);
-  stroke: var(--madder);
+  fill: var(--accent);
+  stroke: var(--accent);
 }
 
 @media screen and (max-width: 32rem) {
+  :root {
+    --font-size-body: 18px;
+  }
+
   article {
     display: flex;
     flex-direction: column-reverse;
@@ -465,6 +477,7 @@ p:has(+ .social-media) {
     text-align: start;
     margin: 0 auto;
     padding: var(--space-0) var(--space-body-inline);
+    box-sizing: border-box;
     width: min(var(--size-article-max), 100%);
     justify-content: center;
   }
@@ -535,13 +548,20 @@ figcaption {
 }
 
 blockquote {
-  border-left: var(--size-border-accent) solid var(--madder);
-  background: color-mix(in srgb, var(--dry-grass) 6%, transparent);
+  border-left: var(--size-border-accent) solid var(--accent);
   padding: var(--space-blockquote-pad-y) var(--space-blockquote-pad-x);
   margin: var(--space-blockquote-y) var(--space-0);
   font-style: italic;
   color: var(--link-green);
   line-height: var(--line-height-blockquote);
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 blockquote cite {
@@ -552,23 +572,17 @@ blockquote cite {
   color: rgb(var(--tree-ink-rgb) / var(--alpha-cite));
 }
 
+blockquote p {
+  margin-block: 0.5rem;
+}
+
 .writings section > p:first-of-type::first-letter {
   font-family: var(--font-display);
   font-weight: var(--font-weight-regular);
-  float: left;
-  -webkit-initial-letter: 1.6 1;
-  initial-letter: 1.6 1;
-  font-size: 2.7em;
-  line-height: 1;
-  margin: 0 0.04em 0 0;
-  vertical-align: baseline;
-  padding: 0;
-  margin: 0 0.04em 0 0;
-  color: var(--madder);
-}
-
-.writings section > h1 {
-  margin-bottom: 1.25rem;
+  -webkit-initial-letter: 2;
+  initial-letter: 2;
+  margin-right: 0.18em;
+  color: var(--accent);
 }
 
 .writings section > p {
