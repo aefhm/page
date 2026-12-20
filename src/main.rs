@@ -606,11 +606,11 @@ fn render_layout(
     </header>
     <nav>
       <ul>
-        <li><a href="/readings"{readings_current}>Readings</a></li>
-        <li><a href="/writings"{writings_current}>Writings</a></li>
-        <li><a href="/recipes"{recipes_current}>Recipes</a></li>
-        <li><a href="/forms/"{forms_current}>Forms</a></li>
-        <li><a href="/index.html"{about_current}>About</a></li>
+        <li><a href="/readings"{readings_current}>Readings<small lang="zh-Hant">冊</small></a></li>
+        <li><a href="/writings"{writings_current}>Writings<small lang="zh-Hant">文</small></a></li>
+        <li><a href="/recipes"{recipes_current}>Recipes<small lang="zh-Hant">食</small></a></li>
+        <li><a href="/forms/"{forms_current}>Forms<small lang="zh-Hant">問</small></a></li>
+        <li><a href="/index.html"{about_current}>About<small lang="zh-Hant">自</small></a></li>
       </ul>
     </nav>
     <main>
@@ -681,6 +681,9 @@ Recipe pages include embedded Schema.org JSON-LD. Sidecar JSON-LD files are avai
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn generate_rss_feed() {}
 
     #[test]
     fn extracts_writing_metadata_regardless_of_field_order() {

@@ -7,6 +7,15 @@
 }
 
 @font-face {
+  font-family: 'Noto Serif TC';
+  src: url('/fonts/NotoSerifTC-400-nav.woff2') format('woff2');
+  unicode-range: U+518A, U+554F, U+6587, U+81EA, U+98DF;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'BIZ UDPMincho';
   src: url('/fonts/BIZUDPMincho-400.woff2') format('woff2');
   font-weight: 400;
@@ -32,11 +41,11 @@
   --font-weight-nav: 400;
 
   --font-size-body: 1.1875rem;
-  --font-size-title: clamp(2.2rem, 5.5vw, 3.1rem);
+  --font-size-title: clamp(2.2rem, 5.5vw, 2.95rem);
   --font-size-h2: 1.25rem;
   --font-size-h3: 1.15rem;
-  --font-size-nav: 0.9rem;
-  --font-size-nav-mobile: 0.78rem;
+  --font-size-nav: 1.125rem;
+  --font-size-nav-mobile: 1rem;
   --font-size-caption: 0.8em;
   --font-size-cite: 0.85em;
   --font-size-tooltip: 14px;
@@ -56,7 +65,7 @@
   --space-nav-pill-x: 0.5rem;
   --space-nav-mobile-y: 0.55rem;
   --space-nav-mobile-bottom: 0.75rem;
-  --space-nav-desktop-y: 0.55rem;
+  --space-nav-desktop-y: 0.45rem;
   --space-nav-margin-desktop: .5rem;
   --space-article-col-gap: 3rem;
   --space-section-gap: 1rem;
@@ -82,10 +91,10 @@
   --size-border-accent: 3px;
   --size-nav-gap-desktop: 2rem;
   --size-nav-gap-mobile-row: 0.35rem;
-  --size-nav-gap-mobile-col: 1.4rem;
+  --size-nav-gap-mobile-col: 0.6rem;
 
   --tracking-heading: 0;
-  --tracking-nav: 0.10em;
+  --tracking-nav: 0.05rem;
   --underline-offset: 3px;
   --scale-icon-hover: 1.1;
 
@@ -102,7 +111,6 @@
   --visited-link: #7a6a2e;
   --ground-white: #f2f5ef;
   --alpha-rule-line: 0.16;
-  --alpha-nav-hover: 0.1;
   --alpha-muted: 0.75;
   --alpha-cite: 0.72;
   --tooltip-bg: var(--tree-ink);
@@ -255,33 +263,43 @@ nav ul {
 }
 
 nav ul a {
-  transition: background var(--duration-fast) var(--easing-default), color var(--duration-fast) var(--easing-default);
-  border-radius: var(--size-nav-radius);
   font-family: var(--font-nav);
   font-style: normal;
-  color: var(--tree-ink);
-  display: block;
+  transition: color var(--duration-fast) var(--easing-default);
+  color: rgb(var(--tree-ink-rgb) / var(--alpha-muted));
+  display: inline-block;
   font-size: var(--font-size-nav);
   font-weight: var(--font-weight-nav);
   padding: var(--space-nav-link-y) var(--space-nav-link-x);
   line-height: var(--line-height-nav);
   text-align: center;
   text-decoration: none;
+  text-transform: lowercase;
+  white-space: nowrap;
   letter-spacing: var(--tracking-nav);
 }
 
-nav ul a:visited {
-  color: var(--tree-ink);
+nav ul a small {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.75em;
+  display: inline-block;
+  vertical-align: 0.5em;
 }
 
-nav ul a:hover {
-  background: rgb(var(--tree-ink-rgb) / var(--alpha-nav-hover));
-  color: var(--tree-ink);
+nav ul a:visited {
+  color: rgb(var(--tree-ink-rgb) / var(--alpha-muted));
+}
+
+@media (hover: hover) {
+  nav ul a:hover {
+    color: var(--accent);
+  }
 }
 
 nav ul a[aria-current="page"] {
-  text-decoration: underline 3px var(--accent);
-  text-underline-offset: 8px;
+  text-decoration: underline .1em var(--accent);
+  text-underline-offset: 6px;
+  color: var(--tree-ink);
 }
 
 article p {
@@ -440,7 +458,7 @@ p:has(+ .social-media) {
   nav ul {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: space-between;
     gap: var(--size-nav-gap-mobile-row) var(--size-nav-gap-mobile-col);
     padding: var(--space-0);
     margin: var(--space-0);
