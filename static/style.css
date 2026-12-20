@@ -79,14 +79,12 @@
 
   --size-icon: 20px;
   --size-icon-padding: 5px;
-  --size-img-max: 240px;
   --size-img-max-mobile: 320px;
   --size-reading-width: 38rem;
   --size-article-max: 72rem;
   --size-aside-min: 15rem;
   --size-aside-max: 18rem;
   --size-tooltip-radius: 4px;
-  --size-nav-radius: 3px;
   --size-border-thin: 1px;
   --size-border-accent: 3px;
   --size-nav-gap-desktop: 2rem;
@@ -99,9 +97,7 @@
   --scale-icon-hover: 1.1;
 
   --duration-fast: 0.2s;
-  --duration-image: 0.3s;
   --easing-default: ease;
-  --easing-image: ease-in;
   --header-size: larger;
 
   --tree-ink: #123445;
