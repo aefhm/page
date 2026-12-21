@@ -85,6 +85,9 @@ fn main() -> Result<()> {
     let llms_text = render_llms_txt(&recipes, &posts);
     std::fs::write("public/llms.txt", llms_text)?;
 
+    let rss_text = render_rss(&posts);
+    std::fs::write("public/rss.xml", rss_text)?;
+
     Ok(())
 }
 
@@ -504,6 +507,14 @@ fn full_writing_date(date: &str) -> String {
     format!("{month} {day}, {year}")
 }
 
+fn rfc_5322_date_time(date: &str) -> String {
+    let Some((month, day, year)) = writing_date_parts(date, MonthNameStyle::Short) else {
+        return date.to_string();
+    };
+
+    format!("{day} {month} {year} 00:00 UT")
+}
+
 enum MonthNameStyle {
     Short,
     Long,
@@ -596,6 +607,7 @@ fn render_layout(
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A6%AC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" type="text/css" href="/style.css">
+    <link rel="alternate" title="{SITE_NAME}" href="/rss.xml" type="application/rss+xml">
     {jsonld_script}
   </head>
   <body>
@@ -628,6 +640,40 @@ fn render_djot(src: &str) -> Result<String> {
     jotdown::html::Renderer::default().push(jotdown::Parser::new(src), &mut out)?;
 
     Ok(out)
+}
+
+fn render_rss(posts: &[PostSummary]) -> String {
+    let mut items = String::new();
+
+    for post in posts {
+        let date_published = rfc_5322_date_time(&post.date_published);
+        items.push_str(&format!(
+            r#"
+            <item>
+            <title>{title}</title>
+            <link>{SITE_URL}/writings/{slug}.html</link>
+            <guid>{SITE_URL}/writings/{slug}.html</guid>
+            <description>{summary}</description>
+            <pubDate>{date_published}</pubDate>
+            </item>
+            "#,
+            title = post.title,
+            slug = post.slug,
+            summary = post.summary,
+        ));
+    }
+    format!(
+        r#"<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+            <channel>
+                <title>{SITE_NAME}</title>
+                <link>{SITE_URL}</link>
+                <description>{SITE_DESCRIPTION}</description>
+                <atom:link href="{SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
+                {items}
+            </channel>
+            </rss>
+        "#
+    )
 }
 
 fn render_llms_txt(recipes: &[RecipeSummary], posts: &[PostSummary]) -> String {
@@ -683,7 +729,57 @@ mod tests {
     use super::*;
 
     #[test]
-    fn generate_rss_feed() {}
+    fn rss_feed_posts() {
+        let posts = vec![
+            PostSummary {
+                slug: "ovid".to_string(),
+                title: "Developer Lost Sense of Taste: Now Using Material UI".to_string(),
+                date_published: "2026-01-03".to_string(),
+                summary: "A summary".to_string(),
+            },
+            PostSummary {
+                slug: "Kyoto".to_string(),
+                title: "Shoyu Ramen is Better".to_string(),
+                date_published: "2023-07-20".to_string(),
+                summary: "A summary".to_string(),
+            },
+        ];
+
+        let rendered_html = render_rss(&posts);
+
+        assert!(
+            rendered_html
+                .contains(r#"<title>Developer Lost Sense of Taste: Now Using Material UI</title>"#)
+        );
+        assert!(rendered_html.contains(r#"<title>Shoyu Ramen is Better</title>"#));
+        assert!(rendered_html.contains("ovid"));
+        assert!(rendered_html.contains("Kyoto"));
+        assert!(rendered_html.contains("3 Jan 2026 00:00 UT"));
+    }
+
+    #[test]
+    fn rss_feed_format() {
+        let posts = vec![
+            PostSummary {
+                slug: "newer-a".to_string(),
+                title: "Developer Lost Sense of Taste: Now Using Material UI".to_string(),
+                date_published: "2026-01-03".to_string(),
+                summary: "A summary".to_string(),
+            },
+            PostSummary {
+                slug: "newer-b".to_string(),
+                title: "Shoyu Ramen is Better".to_string(),
+                date_published: "2026-01-02".to_string(),
+                summary: "A summary".to_string(),
+            },
+        ];
+        let rendered_html = render_rss(&posts);
+
+        assert!(
+            rendered_html
+                .contains(r#"<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">"#)
+        );
+    }
 
     #[test]
     fn extracts_writing_metadata_regardless_of_field_order() {
@@ -746,6 +842,11 @@ mod tests {
         assert_eq!(display_writing_date("2026-05-01"), "May 2026");
         assert_eq!(full_writing_date("2026-06-12"), "June 12, 2026");
         assert_eq!(full_writing_date("2026-05-01"), "May 1, 2026");
+    }
+
+    #[test]
+    fn published_date_time_rfc() {
+        assert_eq!(rfc_5322_date_time("2026-01-03"), "3 Jan 2026 00:00 UT");
     }
 
     #[test]
