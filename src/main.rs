@@ -515,6 +515,15 @@ fn rfc_5322_date_time(date: &str) -> String {
     format!("{day} {month} {year} 00:00 UT")
 }
 
+fn escape_html_xml(input: &str) -> String {
+    input
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace("\"", "&quot;")
+        .replace("'", "&#39;")
+}
+
 enum MonthNameStyle {
     Short,
     Long,
@@ -657,9 +666,9 @@ fn render_rss(posts: &[PostSummary]) -> String {
             <pubDate>{date_published}</pubDate>
             </item>
             "#,
-            title = post.title,
-            slug = post.slug,
-            summary = post.summary,
+            title = escape_html_xml(&post.title),
+            slug = escape_html_xml(&post.slug),
+            summary = escape_html_xml(&post.summary),
         ));
     }
     format!(
@@ -738,9 +747,15 @@ mod tests {
                 summary: "A summary".to_string(),
             },
             PostSummary {
-                slug: "Kyoto".to_string(),
+                slug: "kyoto".to_string(),
                 title: "Shoyu Ramen is Better".to_string(),
                 date_published: "2023-07-20".to_string(),
+                summary: "A summary".to_string(),
+            },
+            PostSummary {
+                slug: "houston".to_string(),
+                title: "Salt & Pepper".to_string(),
+                date_published: "2023-09-20".to_string(),
                 summary: "A summary".to_string(),
             },
         ];
@@ -752,8 +767,9 @@ mod tests {
                 .contains(r#"<title>Developer Lost Sense of Taste: Now Using Material UI</title>"#)
         );
         assert!(rendered_html.contains(r#"<title>Shoyu Ramen is Better</title>"#));
+        assert!(rendered_html.contains(r#"<title>Salt &amp; Pepper</title>"#));
         assert!(rendered_html.contains("ovid"));
-        assert!(rendered_html.contains("Kyoto"));
+        assert!(rendered_html.contains("kyoto"));
         assert!(rendered_html.contains("3 Jan 2026 00:00 UT"));
     }
 
@@ -847,6 +863,15 @@ mod tests {
     #[test]
     fn published_date_time_rfc() {
         assert_eq!(rfc_5322_date_time("2026-01-03"), "3 Jan 2026 00:00 UT");
+    }
+
+    #[test]
+    fn validates_escape_html_xml() {
+        assert_eq!(escape_html_xml("Salt & Pepper"), "Salt &amp; Pepper");
+        assert_eq!(escape_html_xml("Xi's Notes"), "Xi&#39;s Notes");
+        assert_eq!(escape_html_xml("&lt;"), "&amp;lt;");
+        assert_eq!(escape_html_xml("<em>"), "&lt;em&gt;");
+        assert_eq!(escape_html_xml("He said \"hi\""), "He said &quot;hi&quot;");
     }
 
     #[test]
