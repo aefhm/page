@@ -21,12 +21,12 @@ struct PostSummary {
 fn main() -> Result<()> {
     rebuild_public_dir()?;
 
-    build_page("pages/index.html", "public/index.html", "Xi", "about")?;
+    build_page("pages/index.html", "public/index.html", "Xi", "/")?;
     build_page(
         "pages/readings/index.html",
         "public/readings/index.html",
         "Readings",
-        "readings",
+        "/readings/",
     )?;
 
     let mut recipes = Vec::new();
@@ -52,6 +52,7 @@ fn main() -> Result<()> {
         SITE_DESCRIPTION,
         Some(&index_jsonld),
         "recipes",
+        "/recipes/",
     );
 
     std::fs::write("public/recipes/index.html", index_html)?;
@@ -78,6 +79,7 @@ fn main() -> Result<()> {
         SITE_DESCRIPTION,
         None,
         "writings",
+        "/writings/",
     );
 
     std::fs::write("public/writings/index.html", writings_html)?;
@@ -127,7 +129,14 @@ fn rebuild_public_dir() -> Result<()> {
 
 fn build_page(source: &str, output: &str, title: &str, current_section: &str) -> Result<()> {
     let body = std::fs::read_to_string(source)?;
-    let html = render_layout(title, &body, SITE_DESCRIPTION, None, current_section);
+    let html = render_layout(
+        title,
+        &body,
+        SITE_DESCRIPTION,
+        None,
+        current_section,
+        current_section,
+    );
 
     if let Some(parent) = std::path::Path::new(output).parent() {
         std::fs::create_dir_all(parent)?;
@@ -351,7 +360,14 @@ fn build_recipe(path: &std::path::Path) -> Result<RecipeSummary> {
     {notes_section} </article>"#
     );
 
-    let html = render_layout(&name, &body, &description, Some(&public_jsonld), "recipes");
+    let html = render_layout(
+        &name,
+        &body,
+        &description,
+        Some(&public_jsonld),
+        "recipes",
+        &format!("/recipes/{slug}"),
+    );
 
     let html_output_path = format!("public/recipes/{slug}.html");
 
@@ -433,7 +449,14 @@ fn build_writing(path: &std::path::Path) -> Result<PostSummary> {
        "#
     );
 
-    let html = render_layout(&title, &post_body, &summary, None, "writings");
+    let html = render_layout(
+        &title,
+        &post_body,
+        &summary,
+        None,
+        "writings",
+        &format!("/writings/{slug}"),
+    );
 
     std::fs::write(format!("public/writings/{slug}.html"), html)?;
 
@@ -584,6 +607,7 @@ fn render_layout(
     description: &str,
     jsonld: Option<&str>,
     current_section: &str,
+    path: &str,
 ) -> String {
     let current_attribute = |section: &str| {
         if section == current_section {
@@ -604,6 +628,8 @@ fn render_layout(
         None => String::new(),
     };
 
+    let url = SITE_URL.to_string() + path;
+
     format!(
         r#"<!doctype html>
   <html lang="en-US">
@@ -613,6 +639,7 @@ fn render_layout(
     <meta name="description" content="{description}">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
+    <meta property="og:url" content="{url}">
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A6%AC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" type="text/css" href="/style.css">
