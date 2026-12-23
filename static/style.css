@@ -427,10 +427,6 @@ p:has(+ .social-media) {
     --font-size-body: 1.125rem;
   }
 
-  article {
-    text-align: left;
-  }
-
   body > header {
     text-align: center;
   }
@@ -544,7 +540,6 @@ p:has(+ .social-media) {
 figcaption {
   font-size: var(--font-size-caption);
   color: rgb(var(--tree-ink-rgb) / var(--alpha-muted));
-  text-align: center;
   margin-top: var(--space-figure-caption-top);
 }
 
@@ -623,8 +618,6 @@ section + section {
 .about-photo img {
   width: 100%;
   max-width: 240px;
-  margin-inline: auto;
-  margin-top: 1rem;
 }
 
 /* Custom tooltip styles */
