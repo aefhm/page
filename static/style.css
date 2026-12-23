@@ -42,7 +42,7 @@
 
   --font-size-body: 1.1875rem;
   --font-size-title: clamp(2.2rem, 5.5vw, 2.95rem);
-  --font-size-h2: 1.25rem;
+  --font-size-h2: 1.5rem;
   --font-size-h3: 1.15rem;
   --font-size-nav: 1.125rem;
   --font-size-nav-mobile: 1rem;
@@ -70,7 +70,7 @@
   --space-article-col-gap: 3rem;
   --space-section-gap: 1rem;
   --space-figure-caption-top: 0.5rem;
-  --space-blockquote-y: 1.5rem;
+  --space-blockquote-y: 1.3rem;
   --space-blockquote-pad-y: 0.4rem;
   --space-blockquote-pad-x: 1.25rem;
   --space-cite-top: 0.5rem;
@@ -153,7 +153,7 @@ em {
   text-decoration: none;
 }
 
-h2, h3 {
+h3 {
   font-family: var(--font-display);
   line-height: var(--line-height-heading);
 }
@@ -169,8 +169,11 @@ h1 {
 }
 
 h2 {
+  font-family: var(--font-title);
   font-weight: var(--font-weight-regular);
   font-size: var(--font-size-h2);
+  line-height: var(--line-height-heading);
+  margin-bottom: 0.5rem;
   letter-spacing: var(--tracking-heading);
   color: var(--tree-ink);
 }
