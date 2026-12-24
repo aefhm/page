@@ -33,7 +33,6 @@
 
 :root {
   --font-body: 'BIZ UDPMincho', Georgia, serif;
-  --font-display: var(--font-body);
   --font-title: 'Young Serif', var(--font-body);
   --font-nav: 'Young Serif', serif;
   --font-weight-regular: 400;
@@ -42,7 +41,7 @@
 
   --font-size-body: 1.1875rem;
   --font-size-title: clamp(2.2rem, 5.5vw, 2.95rem);
-  --font-size-h2: 1.5rem;
+  --font-size-h2: 1.3rem;
   --font-size-h3: 1.15rem;
   --font-size-nav: 1.125rem;
   --font-size-nav-mobile: 1rem;
@@ -153,11 +152,6 @@ em {
   text-decoration: none;
 }
 
-h3 {
-  font-family: var(--font-display);
-  line-height: var(--line-height-heading);
-}
-
 h1 {
   font-weight: var(--font-weight-regular);
   margin: var(--space-h1-top) var(--space-0) var(--space-h1-bottom);
@@ -169,9 +163,9 @@ h1 {
 }
 
 h2 {
-  font-family: var(--font-title);
-  font-weight: var(--font-weight-regular);
+  font-family: var(--font-body);
   font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-heading);
   margin-bottom: 0.5rem;
   letter-spacing: var(--tracking-heading);
@@ -179,6 +173,8 @@ h2 {
 }
 
 h3 {
+  font-family: var(--font-body);
+  line-height: var(--line-height-heading);
   font-weight: var(--font-weight-regular);
   font-size: var(--font-size-h3);
   letter-spacing: var(--tracking-heading);
