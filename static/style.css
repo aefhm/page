@@ -1,6 +1,6 @@
 @font-face {
-  font-family: 'Young Serif';
-  src: url('/fonts/YoungSerif-400.woff2') format('woff2');
+  font-family: 'Quando';
+  src: url('/fonts/Quando-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -33,18 +33,18 @@
 
 :root {
   --font-body: 'BIZ UDPMincho', Georgia, serif;
-  --font-title: 'Young Serif', var(--font-body);
-  --font-nav: 'Young Serif', serif;
+  --font-title: 'Quando', var(--font-body);
+  --font-nav: 'Quando', var(--font-body);
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
   --font-weight-nav: 400;
 
   --font-size-body: 1.1875rem;
-  --font-size-title: clamp(2.2rem, 5.5vw, 2.95rem);
+  --font-size-title: clamp(2.1rem, 5.5vw, 2.7rem);
   --font-size-h2: 1.3rem;
   --font-size-h3: 1.15rem;
-  --font-size-nav: 1.125rem;
-  --font-size-nav-mobile: 1rem;
+  --font-size-nav: .95rem;
+  --font-size-nav-mobile: .85rem;
   --font-size-caption: 0.75em;
   --font-size-cite: 0.85em;
   --font-size-tooltip: 14px;
@@ -88,10 +88,9 @@
   --size-border-accent: 3px;
   --size-nav-gap-desktop: 2rem;
   --size-nav-gap-mobile-row: 0.35rem;
-  --size-nav-gap-mobile-col: 0.6rem;
+  --size-nav-gap-mobile-col: 0.4rem;
 
   --tracking-heading: 0;
-  --tracking-nav: 0.05rem;
   --underline-offset: 3px;
   --scale-icon-hover: 1.1;
 
@@ -158,8 +157,8 @@ h1 {
   letter-spacing: var(--tracking-heading);
   color: var(--tree-ink);
   font-family: var(--font-title);
-  font-size: 2.3rem;
-  line-height: 1.05;
+  font-size: 2rem;
+  line-height: 1.2;
 }
 
 h2 {
@@ -271,7 +270,6 @@ nav ul a {
   text-decoration: none;
   text-transform: lowercase;
   white-space: nowrap;
-  letter-spacing: var(--tracking-nav);
 }
 
 nav ul a small {
@@ -439,6 +437,7 @@ p:has(+ .social-media) {
   }
 
   nav {
+    align-self: stretch;
     width: auto;
     border-top: var(--size-border-thin) solid rgb(var(--tree-ink-rgb) / var(--alpha-rule-line));
     border-bottom: var(--size-border-thin) solid rgb(var(--tree-ink-rgb) / var(--alpha-rule-line));
@@ -456,6 +455,7 @@ p:has(+ .social-media) {
   }
 
   nav ul li {
+    flex: none;
     padding: var(--space-0);
   }
 
@@ -581,7 +581,7 @@ blockquote p {
 }
 
 .writings section > p:first-of-type::first-letter {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-weight: var(--font-weight-regular);
   -webkit-initial-letter: 2;
   initial-letter: 2;
